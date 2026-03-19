@@ -1,0 +1,56 @@
+﻿<Window x:Class="SimpleImageViewer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:fa="http://schemas.fontawesome.io/icons/"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        KeyDown="Window_KeyDown"
+        MouseDown="Window_MouseDown"
+        BorderThickness="0"
+        Title="LSImageViewer"
+        >
+
+    <Window.ContextMenu>
+        <ContextMenu>
+            <MenuItem Header="Load Directory ..." Click="MenuItem_LoadDirectory_Click" />
+            <MenuItem Header="Exit" Click="MenuItem_Exit_Click" />
+        </ContextMenu>
+    </Window.ContextMenu>
+
+    <Grid>
+        <Image x:Name="ScreenImage" Source="/Instructions.jpg"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+            <TextBox x:Name="ImageDesc"
+                 HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                 Margin="10"
+                 Foreground="White"
+                 Background="#80000000"
+                 Padding="5"
+                 TextChanged="DescriptionChanged">
+            </TextBox>
+
+            <!-- Record Button-->
+            <ToggleButton x:Name = "togRecord"
+                          Checked = "RecordCheck"
+                          Unchecked = "RecordUnchecked"
+                          Margin = "10"
+                          HorizontalAlignment = "Center" >
+
+                <fa:ImageAwesome x:Name = "faRecord" Icon="Microphone" Foreground="Red" Width="25" Height="25"/>
+            </ToggleButton>
+
+            <!-- Play Button-->
+            <ToggleButton x:Name = "togPlay"
+                          Checked = "PlayCheck"
+                          Unchecked = "PlayUnchecked"
+                          Margin = "10"
+                          HorizontalAlignment = "Center" >
+
+                <fa:ImageAwesome x:Name = "faPlay" Icon="Play" Width="25"  Height="25"/>
+            </ToggleButton>
+
+        </StackPanel>
+    </Grid>
+</Window>
